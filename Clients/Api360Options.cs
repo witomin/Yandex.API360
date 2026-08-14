@@ -13,7 +13,7 @@ namespace Yandex.API360 {
         /// <summary>
         /// Базовый URL для обращения к API
         /// </summary>
-        private string BaseUrl { get; } = "https://api360.yandex.net";
+        internal string BaseUrl { get; } = "https://api360.yandex.net";
         /// <summary>
         /// Опции клиента API
         /// </summary>
@@ -22,7 +22,7 @@ namespace Yandex.API360 {
         /// <param name="baseUrl">Базовый URL для обращения к API</param>
         /// <param name="maxResponseCount">Максимальное количество сущностей, которое может запрашиватья у API за 1 раз</param>
         /// <exception cref="ArgumentNullException"></exception>
-        public Api360Options(string organizationId, string token, string? baseUrl = default, int? maxResponseCount = default) {
+        public Api360Options(string organizationId, string token, string? baseUrl = default, int? maxResponseCount = default, int? timeout = null) {
             _organizationId = string.IsNullOrEmpty(organizationId) ? throw new ArgumentNullException(nameof(organizationId)) : organizationId;
             Token = string.IsNullOrEmpty(token) ? throw new ArgumentNullException(nameof(token)) : token;
             if (!string.IsNullOrEmpty(baseUrl)) {
@@ -31,6 +31,8 @@ namespace Yandex.API360 {
             if (maxResponseCount.HasValue) {
                 MaxResponseCount = (int)maxResponseCount;
             }
+
+            Timeout = timeout;
         }
 
         /// <summary>
@@ -162,5 +164,7 @@ namespace Yandex.API360 {
                 return $"{BaseUrl}/directory/v2/org/{_organizationId}/groups";
             }
         }
+
+        public int? Timeout { get; internal set; }
     }
 }
