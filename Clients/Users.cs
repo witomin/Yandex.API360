@@ -10,6 +10,7 @@ using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using Yandex.API360.Models;
+using Yandex.API360.Models.Users.Sessions;
 
 namespace Yandex.API360 {
     public class UsersClient : APIClient, IUsersClient {
@@ -121,6 +122,13 @@ namespace Yandex.API360 {
             fileStreamContent.Headers.ContentType = new MediaTypeHeaderValue("image/png");
             content.Add(fileStreamContent, "file", "avatar.png");
             _ = await Put<object>($"{_options.URLUsers}/{userId}/avatar", fileStreamContent, cancellationToken: cancellationToken).ConfigureAwait(false);
+        }
+
+        public async Task<UserSessionsResponse> GetUserSessionsAsync(ulong userId, int limit = 50, string iterationKey = default, CancellationToken cancellationToken = default) {
+            return await Get<UserSessionsResponse>(
+                $"{_options.URLUsers2}/{userId}/sessions?limit={limit}{(!string.IsNullOrEmpty(iterationKey) ? $"&iteration_key={iterationKey}" : string.Empty)}",
+                cancellationToken
+            ).ConfigureAwait(false);
         }
     }
 }

@@ -3,6 +3,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using Yandex.API360.Models;
+using Yandex.API360.Models.Users.Sessions;
 
 namespace Yandex.API360 {
     public interface IUsersClient {
@@ -92,5 +93,14 @@ namespace Yandex.API360 {
         /// <param name="imageStream">Данные файла изображения</param>
         /// <returns></returns>
         public Task SetAvatar(ulong userId, Stream imageStream, CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Получить список сессий сотрудника постранично
+        /// </summary>
+        /// <param name="userId">Идентификатор сотрудника</param>
+        /// <param name="limit">Количество сессий на странице: от 1 до 100, по умолчанию 50</param>
+        /// <param name="iterationKey">Ключ для получения следующей страницы. Для первой страницы не передается.</param>
+        /// <param name="cancellationToken"></param>
+        /// <returns></returns>
+        public Task<UserSessionsResponse> GetUserSessionsAsync(ulong userId, int limit = 50, string iterationKey = default, CancellationToken cancellationToken = default);
     }
 }

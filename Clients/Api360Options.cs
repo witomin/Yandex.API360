@@ -14,6 +14,7 @@ namespace Yandex.API360 {
         /// Базовый URL для обращения к API
         /// </summary>
         internal string BaseUrl { get; } = "https://api360.yandex.net";
+        internal string BaseUrl2 { get; } = "https://cloud-api.yandex.net";
         /// <summary>
         /// Опции клиента API
         /// </summary>
@@ -164,7 +165,14 @@ namespace Yandex.API360 {
                 return $"{BaseUrl}/directory/v2/org/{_organizationId}/groups";
             }
         }
-
+        /// <summary>
+        /// URL управления сотрудниками 2
+        /// </summary>
+        internal string URLUsers2 {
+            get {
+                return $"{BaseUrl2}/v1/directory/organizations/{_organizationId}/users";
+            }
+        }
         public int? Timeout { get; internal set; }
     }
 }
